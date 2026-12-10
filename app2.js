@@ -157,7 +157,7 @@ ADMIN.chat = () => shell('admin','chat',`
     ${[['سارة م.','رحلة بكرة ٨:٠٠ ص من المعادي لسه مأكدة؟','٩:١٢ م','on'],
        ['مجموعة المبيعات','تمام، هنعدل الميعاد لـ ٧:٣٠','أمس',''],
        ['كريم عادل','شكرًا على التوصيل','الأحد','']].map(([n,t,m,s])=>`
-      <div class="listrow"><div class="avatar">${n.slice(0,1)}</div>
+      <div class="listrow" data-a="go" data-v="#/admin/thread" style="cursor:pointer"><div class="avatar">${n.slice(0,1)}</div>
         <div class="grow"><div class="t">${n}</div><div class="s">${t}</div></div>
         <div style="text-align:end"><span class="s">${m}</span>${s?'<div class="pill" style="margin-top:4px">جديد</div>':''}</div></div>`).join('')}
   </div>
