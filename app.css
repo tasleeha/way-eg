@@ -151,3 +151,13 @@ hr.sep{border:0;border-top:1px solid var(--line);margin:12px 0}
 .fab{inset-inline-start:auto;inset-inline-end:16px;bottom:96px}
 @media(min-width:520px){ .fab{inset-inline-end:calc(50% - 215px + 16px);inset-inline-start:auto} }
 .content{padding-bottom:132px}
+
+/* v4 layout: app fills the viewport, content scrolls inside it, tabbar sits in flow
+   so nothing is ever hidden behind the bottom nav or a floating button */
+.app{height:100dvh;min-height:0}
+.app>.rolepick{min-height:0;flex:1;overflow-y:auto}
+.content{padding-bottom:26px}
+.content.nopad{padding-bottom:26px}
+.tabbar{position:relative;bottom:auto;left:auto;right:auto;margin:0;flex:none;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.fab{display:none}
+.toast{bottom:calc(84px + env(safe-area-inset-bottom))}
