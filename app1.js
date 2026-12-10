@@ -216,6 +216,8 @@ ADMIN.dashboard = () => shell('admin','dashboard',`
     </div>
   </div>
 
+  <button class="btn mt14" data-a="go" data-v="#/admin/book">${ic('plus',18,2.2)} حجز رحلة جديدة</button>
+
   <div class="section">
     <div class="section-head"><h2>رحلات اليوم</h2><span class="more" data-a="go" data-v="#/admin/trips">كل الرحلات</span></div>
     ${S.trips.filter(t=>t.status==='up').map(t=>`
@@ -231,7 +233,7 @@ ADMIN.dashboard = () => shell('admin','dashboard',`
           <button class="btn sm soft" data-a="toast" data-v="تم فتح تفاصيل الرحلة">تفاصيل</button></div>
       </div>`).join('')}
   </div>
-  <div class="fab"><button data-a="go" data-v="#/admin/book">${ic('plus',24,2.2)}</button></div>`, {title:'لوحة المسؤول'});
+  `, {title:'لوحة المسؤول'});
 
 ADMIN.book = () => shell('admin','book',`
   
