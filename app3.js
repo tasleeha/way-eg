@@ -232,7 +232,8 @@ function picker(){ return `<div class="app" style="padding:0"><div class="rolepi
   <div class="card" style="background:rgba(255,255,255,.06);box-shadow:none;border:1px solid rgba(255,255,255,.1);margin-top:14px">
     <div style="font-size:11.5px;color:#CFE6DA;font-weight:700;line-height:1.7">جرّب التلات واجهات: المسؤول بيدخل بكلمة مرور أو بصمة، العضو بيربط جهازه بكود QR من غير كلمة مرور، والسواق بيستلم طلبات ويقبلها.</div>
   </div>
-  <div style="color:#5C7E70;font-size:10.5px;margin-top:auto;padding-top:20px;text-align:center">نموذج تجريبي — كل الأسماء والأرقام والأسعار مثال، مفيش خدمة حقيقية شغالة.</div>
+  <a href="way.apk" download style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;padding:13px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#EAF5EE;font-weight:800;font-size:13px">${ic('doc',18)} نزّل تطبيق أندرويد (APK)</a>
+  <div style="color:#5C7E70;font-size:10.5px;margin-top:auto;padding-top:16px;text-align:center">نموذج تجريبي — كل الأسماء والأرقام والأسعار مثال، مفيش خدمة حقيقية شغالة.</div>
 </div></div>`; }
 
 /* =========== actions =========== */
