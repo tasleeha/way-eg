@@ -260,6 +260,8 @@ const ACT = {
     toast('عبقري الرحلات فهم طلبك وملا الحجز'); go('#/admin/book'); },
   voice:()=>{ const demo='مشوار بكرة ٨ الصبح من المعادي لمطار القاهرة'; S.aiTyped=demo; toast('تم التقاط الصوت: '+demo); render(); },
   sub:(v)=>{ S.sub=v; render(); },
+  sendMsg:()=>{ const el=document.getElementById('msgIn'); const t=el&&el.value.trim(); if(!t) { toast('اكتب رسالة الأول'); return; } S.chat.push({from:'me',text:t,t:'الآن'}); render(); const sc=document.getElementById('scroll'); if(sc) sc.scrollTop=sc.scrollHeight; setTimeout(()=>{ const i=document.getElementById('msgIn'); if(i) i.focus(); },50); },
+  sendQuick:(v)=>{ S.chat.push({from:'me',text:v,t:'الآن'}); render(); const sc=document.getElementById('scroll'); if(sc) sc.scrollTop=sc.scrollHeight; },
   tab2:(v)=>{ S.tab2=v; render(); },
   mtab:(v)=>{ S.mtab=v; render(); },
   newKind:(v)=>{ S.newKind=v; render(); },
