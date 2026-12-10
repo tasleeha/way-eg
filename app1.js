@@ -120,8 +120,8 @@ function renderSheet(){
   if(!S.sheet) return;
   const w = document.createElement('div');
   w.id='sheet'; w.className='sheet-wrap';
-  w.innerHTML = `<div class="sheet" onclick="event.stopPropagation()"><div class="grab"></div>${S.sheet}</div>`;
-  w.onclick = closeSheet;
+  w.innerHTML = `<div class="sheet"><div class="grab"></div>${S.sheet}</div>`;
+  w.onclick = (e)=>{ if(e.target===w) closeSheet(); };
   document.body.appendChild(w);
 }
 
