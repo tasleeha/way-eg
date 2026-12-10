@@ -112,7 +112,7 @@ function toast(msg){
   document.body.appendChild(el);
   setTimeout(()=>el.remove(), 2200);
 }
-function openSheet(html){ S.sheet = html; renderSheet(); }
+function openSheet(src){ S.sheet = (typeof src==='function')? src : (()=>src); renderSheet(); }
 function closeSheet(){ S.sheet = null; renderSheet(); }
 function renderSheet(){
   const old = document.getElementById('sheet');
@@ -120,7 +120,7 @@ function renderSheet(){
   if(!S.sheet) return;
   const w = document.createElement('div');
   w.id='sheet'; w.className='sheet-wrap';
-  w.innerHTML = `<div class="sheet"><div class="grab"></div>${S.sheet}</div>`;
+  w.innerHTML = `<div class="sheet"><div class="grab"></div>${S.sheet()}</div>`;
   w.onclick = (e)=>{ if(e.target===w) closeSheet(); };
   document.body.appendChild(w);
 }
