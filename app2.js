@@ -169,8 +169,11 @@ ADMIN.thread = () => shell('admin','thread',`
     <div class="grow"><div class="t">سارة م. <i class="ex">مثال</i></div><div class="s">عضو · ربط جهاز منذ ٣ شهور</div></div>
     <button class="iconbtn" data-a="toast" data-v="اتصال (محاكاة)">${ic('phone',18)}</button></div>
   <div class="card" style="box-shadow:none;background:transparent;padding:0">
-    ${S.chat.map(m=>`<div class="msg ${m.from}">${m.text}</div>`).join('')}
-  </div>`, {title:'محادثة', back:true, hideTabs:true, nopad:false});
+    ${S.chat.map(m=>`<div class="msg ${m.from==='me'?'me':'them'}">${m.text}</div>`).join('')}
+  </div>
+  <div class="card mt10" style="padding:7px;display:flex;gap:8px;align-items:center">
+    <input id="msgIn" placeholder="اكتب رسالة…" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;padding:9px">
+    <button class="btn sm" data-a="sendMsg" style="flex:none">إرسال</button></div>`, {title:'محادثة', back:true, hideTabs:true, nopad:false});
 
 /* =========== MEMBER =========== */
 const MEMBER = {};
@@ -326,8 +329,11 @@ MEMBER.chat = () => shell('member','chat',`
     <div class="grow"><div class="t">فريق WAY <i class="ex">مثال</i></div><div class="s">مسؤول الحساب · أحمد سالم</div></div>
     <button class="iconbtn" data-a="toast" data-v="اتصال (محاكاة)">${ic('phone',18)}</button></div>
   <div class="card" style="box-shadow:none;background:transparent;padding:0">
-    ${S.chat.map(m=>`<div class="msg ${m.from==='them'?'me':'them'}">${m.text}</div>`).join('')}
+    ${S.chat.map(m=>`<div class="msg ${m.from==='me'?'me':'them'}">${m.text}</div>`).join('')}
   </div>
   <div class="card mt10"><div class="s">ردود سريعة</div>
-    <div class="qa mt10">${['أنا في الطريق','ممكن تأجيل ١٥ دقيقة؟','شكرًا'].map(q=>`<button data-a="toast" data-v="تم إرسال: ${q}">${q}</button>`).join('')}</div></div>`,
+    <div class="qa mt10">${['أنا في الطريق','ممكن تأجيل ١٥ دقيقة؟','شكرًا'].map(q=>`<button data-a="sendQuick" data-v="${q}">${q}</button>`).join('')}</div></div>
+  <div class="card mt10" style="padding:7px;display:flex;gap:8px;align-items:center">
+    <input id="msgIn" placeholder="اكتب رسالة…" style="flex:1;border:0;outline:none;background:transparent;font-size:13px;padding:9px">
+    <button class="btn sm" data-a="sendMsg" style="flex:none">إرسال</button></div>`,
   {title:'الدردشة', back:true, hideTabs:true});
