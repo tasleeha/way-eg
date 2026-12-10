@@ -224,6 +224,7 @@ MEMBER.home = () => {
       </div>
     </div>
 
+    <button class="btn mt14" data-a="openRequest">${ic('plus',18,2.2)} طلب رحلة جديدة</button>
     <div class="seg mt14">${[['upcoming','رحلاتي القادمة'],['past','سجل الرحلات']].map(([k,l])=>`<button class="${S.memberTab===k||(!S.memberTab&&k==='upcoming')?'on':''}" data-a="memberTab" data-v="${k}">${l}</button>`).join('')}</div>
     <div class="section">
       ${(S.memberTab==='past'?S.trips.filter(t=>t.status==='past'):up).map(t=>`
@@ -237,8 +238,7 @@ MEMBER.home = () => {
             <button class="btn sm ghost" data-a="toast" data-v="تم فتح تفاصيل الرحلة">تفاصيل</button></div>`}
         </div>`).join('')}
     </div>
-    <div class="fab"><button data-a="openRequest">${ic('plus',24,2.2)}</button></div>`,
-    {title:'WAY', tab:'home'});
+    `, {title:'WAY', tab:'home'});
 };
 
 MEMBER.history = () => shell('member','history',`
